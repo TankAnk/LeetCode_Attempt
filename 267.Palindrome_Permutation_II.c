@@ -88,27 +88,21 @@ void solve(int *frequency, char ***result, int *returnSize, int *capacity, char 
 
   for (int i = 0; i < 26; i++)
   {
-    if (frequency[i] == 0)
+    if (frequency[i] < 2)
       continue;
 
     char letter = i + 'a';
-    for (int j = buf_start; j < len / 2; j++)
-    {
-      if (tmp_buf[j] != 0)
-        continue;
+    tmp_buf[buf_start] = letter;
+    tmp_buf[len - 1 - buf_start] = letter;
+    frequency[i] -= 2;
+    buf_size += 2;
 
-      tmp_buf[j] = letter;
-      tmp_buf[len - 1 - j] = letter;
-      buf_size += 2;
-      frequency[i] -= 2;
+    solve(frequency, result, returnSize, capacity, tmp_buf, buf_start + 1, buf_size, len, odd_letter);
 
-      solve(frequency, result, returnSize, capacity, tmp_buf, j + 1, buf_size, len, odd_letter);
-
-      tmp_buf[j] = 0;
-      tmp_buf[len - 1 - j] = 0;
-      buf_size -= 2;
-      frequency[i] += 2;
-    }
+    tmp_buf[buf_start] = 0;
+    tmp_buf[len - 1 - buf_start] = 0;
+    frequency[i] += 2;
+    buf_size -= 2;
   }
 }
 
