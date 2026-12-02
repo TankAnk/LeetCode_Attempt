@@ -3,4 +3,6 @@
 
 <!-- C-FILE-COUNT:START -->
 **247 / 300 questions completed**
+
+`████████████████░░░░` **82.3%**
 <!-- C-FILE-COUNT:END -->
