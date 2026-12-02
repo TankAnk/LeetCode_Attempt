@@ -32,6 +32,15 @@ jobs:
 
           count = int(os.environ["COUNT"])
 
+          total = 300
+          bar_length = 20
+
+          percentage = min(count / total, 1.0) * 100
+          filled = round(bar_length * min(count / total, 1.0))
+          empty = bar_length - filled
+
+          progress_bar = "█" * filled + "░" * empty
+
           readme = Path("README.md")
           content = readme.read_text(encoding="utf-8")
 
@@ -40,15 +49,19 @@ jobs:
 
           replacement = (
               f"{start}\n"
-              f"**{count} / 300 questions completed**\n"
+              f"**{count} / {total} questions completed**\n\n"
+              f"`{progress_bar}` **{percentage:.1f}%**\n"
               f"{end}"
           )
 
           pattern = re.escape(start) + r".*?" + re.escape(end)
 
           updated, replacements = re.subn(
-              pattern, lambda _: replacement, content,
-              count=1, flags=re.DOTALL
+              pattern,
+              lambda _: replacement,
+              content,
+              count=1,
+              flags=re.DOTALL
           )
 
           if replacements != 1:
