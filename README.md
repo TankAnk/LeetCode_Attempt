@@ -2,5 +2,5 @@
 ## Progress: First 300 Questions
 
 <!-- C-FILE-COUNT:START -->
-**247 / 300 C files completed**
+**247 / 300 questions completed**
 <!-- C-FILE-COUNT:END -->
