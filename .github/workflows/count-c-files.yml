@@ -1,0 +1,72 @@
+
+name: Update C File Count
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.c'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-count:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Count C files and update README
+        run: |
+          count=$(find . -maxdepth 1 -type f -name '*.c' | wc -l)
+
+          COUNT="$count" python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          count = int(os.environ["COUNT"])
+
+          readme = Path("README.md")
+          content = readme.read_text(encoding="utf-8")
+
+          start = "<!-- C-FILE-COUNT:START -->"
+          end = "<!-- C-FILE-COUNT:END -->"
+
+          replacement = (
+              f"{start}\n"
+              f"**{count} / 300 C files completed**\n"
+              f"{end}"
+          )
+
+          pattern = re.escape(start) + r".*?" + re.escape(end)
+
+          updated, replacements = re.subn(
+              pattern, lambda _: replacement, content,
+              count=1, flags=re.DOTALL
+          )
+
+          if replacements != 1:
+              raise SystemExit("README counter markers not found.")
+
+          readme.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: Commit updated README
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "No changes to README."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+          git commit -m "chore: update C file count"
+          git push
