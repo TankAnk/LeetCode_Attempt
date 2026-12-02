@@ -40,7 +40,7 @@ jobs:
 
           replacement = (
               f"{start}\n"
-              f"**{count} / 300 C files completed**\n"
+              f"**{count} / 300 questions completed**\n"
               f"{end}"
           )
 
